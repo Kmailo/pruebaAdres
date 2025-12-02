@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Adquisiciones - ADRES</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="encabezado-principal">
+        <div class="contenedor-logo-adres">
+            <span class="logo-texto-adr">ADR</span>
+            <div class="logo-e-estilizada">
+                <div class="e-parte-vertical"></div>
+                <div class="e-parte-superior"></div>
+                <div class="e-plus-izquierda"></div>
+                <div class="e-plus-derecha"></div>
+                <div class="e-parte-inferior"></div>
+            </div>
+            <span class="logo-texto-s">S</span>
+        </div>
+        <h1>Gestión de Adquisiciones</h1>
+    </header>
+
+    <main class="contenedor-principal">
+        <section class="barra-herramientas">
+            <div class="grupo-busqueda">
+                <input type="text" id="filtro-busqueda" placeholder="Buscar por proveedor, tipo o unidad...">
+                <select id="filtro-estado">
+                    <option value="todos">Todos los Estados</option>
+                    <option value="activo">Activos</option>
+                    <option value="inactivo">Inactivos</option>
+                </select>
+            </div>
+            <button id="btn-nueva-adquisicion" class="btn btn-primario">+ Nueva Adquisición</button>
+        </section>
+
+        <section class="contenedor-tabla">
+            <table id="tabla-adquisiciones">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Unidad</th>
+                        <th>Tipo</th>
+                        <th>Proveedor</th>
+                        <th>Fecha (DD/MM/AAAA)</th>
+                        <th>Valor Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla">
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <dialog id="modal-formulario" class="modal">
+        <div class="contenido-modal">
+            <h2 id="titulo-modal">Registro de Adquisición</h2>
+            <div id="errores-formulario" class="alerta-error" style="display: none;"></div>
+
+            <form id="formulario-adquisicion" autocomplete="off">
+                <input type="hidden" id="campo-id">
+                
+                <div class="grupo-formulario">
+                    <label for="campo-unidad">Unidad Administrativa</label>
+                    <input type="text" id="campo-unidad" required>
+                </div>
+
+                <div class="fila-formulario">
+                    <div class="grupo-formulario">
+                        <label for="campo-presupuesto">Presupuesto Asignado</label>
+                        <input type="number" id="campo-presupuesto" required min="0">
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="campo-fecha">Fecha Adquisición (DD/MM/AAAA)</label>
+                        <input type="text" id="campo-fecha" placeholder="Ej: 20/07/2023" maxlength="10" required>
+                    </div>
+                </div>
+
+                <div class="fila-formulario">
+                    <div class="grupo-formulario">
+                        <label for="campo-tipo">Tipo Bien/Servicio</label>
+                        <select id="campo-tipo" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Bienes">Bienes</option>
+                            <option value="Servicios">Servicios</option>
+                            <option value="Medicamentos">Medicamentos</option>
+                            <option value="Tecnología">Tecnología</option>
+                        </select>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="campo-proveedor">Proveedor</label>
+                        <input type="text" id="campo-proveedor" required>
+                    </div>
+                </div>
+
+                <div class="fila-formulario">
+                    <div class="grupo-formulario">
+                        <label for="campo-cantidad">Cantidad</label>
+                        <input type="number" id="campo-cantidad" min="1" required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="campo-valor-unitario">Valor Unitario</label>
+                        <input type="number" id="campo-valor-unitario" min="0" required>
+                    </div>
+                    <div class="grupo-formulario">
+                        <label for="campo-valor-total">Valor Total</label>
+                        <input type="text" id="campo-valor-total" readonly>
+                    </div>
+                </div>
+
+                <div class="grupo-formulario">
+                    <label for="campo-documentacion">Documentación (OC, Facturas)</label>
+                    <textarea id="campo-documentacion" rows="3" required></textarea>
+                </div>
+
+                <div class="acciones-modal">
+                    <button type="button" id="btn-cancelar" class="btn btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn btn-primario">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="modal-historial" class="modal">
+        <div class="contenido-modal">
+            <h2>Historial de Cambios</h2>
+            <ul id="lista-historial" class="linea-tiempo"></ul>
+            <div class="acciones-modal">
+                <button type="button" id="btn-cerrar-historial" class="btn btn-secundario">Cerrar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="modelo-adquisiciones.js"></script>
+    <script src="vista-adquisiciones.js"></script>
+    <script src="controlador-adquisiciones.js"></script>
+</body>
+</html>
